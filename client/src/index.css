@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-forge-black text-ash-white font-body antialiased selection:bg-molten-copper selection:text-forge-black;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(212, 98, 26, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(242, 155, 61, 0.05) 0px, transparent 50%),
+      linear-gradient(180deg, #0D0D0D 0%, #0D0D0D 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D0D0D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2E2E2E;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D4621A;
+  }
+}
+
+/* Glowing ring signature animation */
+.molten-glow-ring {
+  box-shadow: 0 0 20px #D4621A, inset 0 0 10px rgba(212, 98, 26, 0.5);
+  animation: moltenPulse 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes moltenPulse {
+  0% {
+    box-shadow: 0 0 15px #D4621A, inset 0 0 10px rgba(212, 98, 26, 0.4), 0 0 2px rgba(255, 255, 255, 0.1);
+    border-color: #D4621A;
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(242, 155, 61, 0.8), inset 0 0 25px rgba(242, 155, 61, 0.5), 0 0 10px rgba(255, 255, 255, 0.2);
+    border-color: #F29B3D;
+  }
+  100% {
+    box-shadow: 0 0 20px #D4621A, inset 0 0 15px rgba(212, 98, 26, 0.6), 0 0 4px rgba(255, 255, 255, 0.15);
+    border-color: #D4621A;
+  }
+}
+
+/* Glassmorphism utility card */
+.glass-panel {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(46, 46, 46, 0.6);
+}
+
+.glow-hover:hover {
+  border-color: rgba(212, 98, 26, 0.8);
+  box-shadow: 0 0 15px rgba(212, 98, 26, 0.15);
+}
